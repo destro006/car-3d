@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proto Rent A Car — Seçkin Filo, Havalimanı Concierge &amp; 3D Atelier</title>
+    <meta
+      name="description"
+      content="Proto Rent A Car ile İstanbul, İzmir, Bodrum ve Antalya havalimanlarında 7/24 VIP teslimat, tam kapsamlı Rent-A-Car kaskolu genç filo ve kusursuz sürüş deneyimi."
+    />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0e'/%3E%3Cpath d='M7 20c3-5 8-8 18-7-4 2-7 4-9 7H7z' fill='%23d8ee5e'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <!-- Subtle Top Scroll Progress Indicator -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Fixed 3D WebGL Studio Stage (BMW M4 Competition GLB + HDRI + Concentric Platform) -->
+    <div class="studio-stage" id="studio-stage">
+      <img class="studio-poster" src="assets/bmw-m4.webp" alt="" fetchpriority="high" />
+      <canvas id="studio-canvas" aria-label="PROTO stüdyosunda BMW M4 Competition"></canvas>
+      <div class="studio-vignette"></div>
+    </div>
+
+    <!-- Main Editorial Navigation Header -->
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a class="brand-lockup" href="#hero" id="brand-home-link" aria-label="Proto Rent A Car Ana Sayfa">
+          <span class="brand-lockup__crest" aria-hidden="true">
+            <svg
+              class="brand-lockup__svg"
+              viewBox="0 0 116 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4 20.5C14 18.2 26 14.2 41 8.4C53.5 3.6 68.5 3.4 81.5 9.8C91.5 14.7 102.5 16.4 112 19.6"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M34 14.2C47 8.4 63 8.2 76 14.2M16 21.5C20.5 17.5 27.5 17.5 32 21.5M83 21.5C87.5 17.5 94.5 17.5 99 21.5"
+                stroke="#d8ee5e"
+                stroke-width="1.45"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-lockup__text">
+            <strong>PROTO</strong>
+            <small>RENT A CAR</small>
+          </span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Ana Navigasyon">
+          <a href="#safety" class="primary-nav__link">Güvence</a>
+          <a href="#routes" class="primary-nav__link">Rotalar</a>
+          <a href="#fleet" class="primary-nav__link">Araçlar</a>
+          <a href="#terms" class="primary-nav__link">Koşullar</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="concierge-status" href="#routes"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 7 2 6-6c4-4 7-4 4 1l-6 6 1 7-2 1-3-6-4 3-3-1 2-3-4-2z"/></svg><span>7/24 Teslimat</span></a>
+          <button type="button" class="btn btn--volt btn--sm" id="header-book-btn">
+            <span>Kiralama planla</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Menüyü Aç"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+        <a href="#safety" class="mobile-nav-drawer__link">Güvence</a>
+        <a href="#routes" class="mobile-nav-drawer__link">Rotalar</a>
+        <a href="#fleet" class="mobile-nav-drawer__link">Araçlar</a>
+        <a href="#terms" class="mobile-nav-drawer__link">Kiralama Koşulları</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="scroll-section hero-section" id="hero" data-stage="hero">
+        <div class="hero-layout">
+          <div class="editorial-panel--hero">
+            <p class="hero-eyebrow"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 7 2 6-6c4-4 7-4 4 1l-6 6 1 7-2 1-3-6-4 3-3-1 2-3-4-2z"/></svg><span>Havalimanında araç kiralama</span></p>
+            <h1><span>Uçaktan inin.</span> <span>Yola çıkın.</span></h1>
+            <p class="lead-copy">İstanbul, İzmir, Bodrum ve Antalya’da aracınızı terminal çıkışında teslim alın.</p>
+            <div class="hero-cta-row">
+              <a href="#fleet" class="btn btn--volt" id="hero-explore-fleet-btn"><span>Filoyu keşfet</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <button type="button" class="btn btn--glass" id="hero-concierge-btn">VIP teslimat</button>
+            </div>
+          </div>
+          <div class="studio-window">
+            <div id="studio-frame" aria-hidden="true"></div>
+            <aside class="studio-hud" id="studio-hud" aria-label="BMW M4 görünümü">
+              <div class="studio-hud__load-pill" id="hud-load-pill" role="status" aria-live="polite">
+                <span id="hud-load-text">3D yükleniyor</span>
+              </div>
+              <span class="model-name">BMW M4 <b>Competition</b></span>
+              <div class="studio-tools" hidden>
+                <div class="studio-hud__swatches" role="group" aria-label="3D Gövde Rengi Seçimi">
+                  <button
+                    type="button"
+                    class="paint-swatch is-active"
+                    data-paint="matteBlack"
+                    id="swatch-matte-black"
+                    title="Frozen Matte Black"
+                    aria-label="Frozen Matte Black gövde rengi"
+                  >
+                    <span style="--swatch-color: #181b21"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="paint-swatch"
+                    data-paint="titanium"
+                    id="swatch-titanium"
+                    title="Brooklyn Grey Metallic"
+                    aria-label="Brooklyn Grey Metallic gövde rengi"
+                  >
+                    <span style="--swatch-color: #8f99a6"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="paint-swatch"
+                    data-paint="obsidian"
+                    id="swatch-obsidian"
+                    title="Black Sapphire Metallic"
+                    aria-label="Black Sapphire Metallic gövde rengi"
+                  >
+                    <span style="--swatch-color: #14171c"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="paint-swatch"
+                    data-paint="cobalt"
+                    id="swatch-cobalt"
+                    title="Portimao Blue Metallic"
+                    aria-label="Portimao Blue Metallic gövde rengi"
+                  >
+                    <span style="--swatch-color: #1852ad"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="paint-swatch"
+                    data-paint="carmine"
+                    id="swatch-carmine"
+                    title="Toronto Red Metallic"
+                    aria-label="Toronto Red Metallic gövde rengi"
+                  >
+                    <span style="--swatch-color: #aa1e22"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="paint-swatch"
+                    data-paint="volt"
+                    id="swatch-volt"
+                    title="São Paulo Volt Edition"
+                    aria-label="São Paulo Volt Edition gövde rengi"
+                  >
+                    <span style="--swatch-color: #cbe346"></span>
+                  </button>
+                </div>
+                <button type="button" class="studio-hud__orbit-btn" id="toggle-orbit-btn" aria-pressed="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8C-3 10 0 17 12 17s15-7 4-9m-7 6 3 3-3 3M12 4v7"/></svg><span>360° incele</span></button>
+                <button type="button" class="studio-hud__lights-btn" id="toggle-headlights-btn" aria-pressed="true" aria-label="Farları aç veya kapat" title="Farları kapat"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5C24 5 24 19 10 19Q6 12 10 5ZM5 7 1 9m4 3-4 2m4 3-4 2"/></svg></button>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <!-- Anchored Glassmorphic Quick Booking Bar -->
+        <div class="container quick-book-wrap">
+          <form class="quick-book-bar glass-surface" id="quick-book-form" aria-label="Hızlı Araç Rezervasyonu">
+            <div class="quick-book-field">
+              <label for="qb-pickup"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10q0 4-7 11-7-7-7-11a7 7 0 0 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span>Alış Noktası</span></label>
+              <select id="qb-pickup" name="pickup">
+                <option value="İstanbul Havalimanı (IST)">İstanbul (IST)</option>
+                <option value="Sabiha Gökçen Havalimanı (SAW)">Sabiha Gökçen (SAW)</option>
+                <option value="İzmir Adnan Menderes (ADB)">İzmir Adnan Menderes (ADB)</option>
+                <option value="Milas–Bodrum Havalimanı (BJV)">Milas–Bodrum (BJV)</option>
+                <option value="Antalya Havalimanı (AYT)">Antalya Havalimanı (AYT)</option>
+                <option value="İstanbul Levent Atelier Lounge">İstanbul Levent Lounge</option>
+              </select>
+            </div>
+
+            <div class="quick-book-field">
+              <label for="qb-dropoff"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10q0 4-7 11-7-7-7-11a7 7 0 0 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span>İade Noktası</span></label>
+              <select id="qb-dropoff" name="dropoff">
+                <option value="İstanbul Havalimanı (IST)">İstanbul (IST)</option>
+                <option value="İzmir Adnan Menderes (ADB)">İzmir Adnan Menderes (ADB)</option>
+                <option value="Milas–Bodrum Havalimanı (BJV)">Milas–Bodrum (BJV)</option>
+                <option value="Antalya Havalimanı (AYT)">Antalya Havalimanı (AYT)</option>
+                <option value="Sabiha Gökçen Havalimanı (SAW)">Sabiha Gökçen (SAW)</option>
+                <option value="İstanbul Levent Atelier Lounge">İstanbul Levent Lounge</option>
+              </select>
+            </div>
+
+            <div class="quick-book-field">
+              <label for="qb-pickup-date"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4"/></svg><span>Alış Tarihi</span></label>
+              <input type="date" id="qb-pickup-date" name="pickupDate" required />
+            </div>
+
+            <div class="quick-book-field">
+              <label for="qb-return-date"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4"/></svg><span>Dönüş Tarihi</span></label>
+              <input type="date" id="qb-return-date" name="returnDate" required />
+            </div>
+
+            <div class="quick-book-field">
+              <label for="qb-category"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v7H3zM5 11l2-5h10l2 5M5 18v2m14-2v2M6 14h1m10 0h1"/></svg><span>Araç Sınıfı</span></label>
+              <select id="qb-category" name="category">
+                <option value="all">Tüm Sınıflar</option>
+                <option value="executive">Executive &amp; GT</option>
+                <option value="suv">SUV &amp; Sahil 4×4</option>
+                <option value="vip">VIP 7-Kişilik</option>
+                <option value="compact">Compact &amp; Şehir</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn--volt quick-book-submit" id="quick-book-submit">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><span>Araçları listele</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="scroll-section stage-section" id="safety" data-stage="wheel">
+        <div class="container stage-grid stage-grid--left">
+          <article class="glass-card stage-card">
+            <p class="section-meta">Yol güvencesi</p>
+            <h2>Teslimden önce 36 noktalı kontrol.</h2>
+            <p>
+              Proto filosundaki her araç yetkili servis bakımı ve resmi ticari Rent-A-Car kaskosu ile teslim edilir.
+            </p>
+            <ul class="assurance-list">
+              <li>
+                <strong>Tam Kapsamlı Ticari Rent-A-Car Kaskosu</strong>
+                <span>Ticari kiralama kaskosu araç ücretine dahildir.</span>
+              </li>
+              <li>
+                <strong>Mevsimsel Performans Lastik Standardı</strong>
+                <span>Teslimat öncesi diş derinliği, basınç ve fren balata telemetrisi onayı.</span>
+              </li>
+              <li>
+                <strong>7/24 Kesintisiz Yol Yardımı &amp; İkame Araç</strong>
+                <span>Türkiye genelinde anında mobil destek ve aynı segmentte ikame garantisi.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="scroll-section routes-section" id="routes" data-stage="rear">
+        <div class="container">
+          <div class="routes-header">
+            <div>
+              <p class="section-meta">Türkiye yol atlası</p>
+              <h2>Rotanızı seçin.</h2>
+            </div>
+            <p class="routes-intro">
+              Alış ve iade noktalarını, önerilen aracı ve yolculuk süresini karşılaştırın. Seçtiğiniz rotanın ücretini tarihlerinize göre hesaplayın.
+            </p>
+          </div>
+
+          <div class="atlas-showcase glass-surface">
+            <div class="atlas-visual">
+              <img
+                src="assets/hero-road.webp"
+                alt="Açık otoyolda ilerleyen mavi Grand Tourer coupe"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="atlas-visual__overlay">
+                <div class="atlas-badge">
+                  <span id="active-route-code">IST → ALAÇATI</span>
+                  <strong id="active-route-distance">465 km · O-5 &amp; Çeşme Sahil Hattı</strong>
+                </div>
+                <p id="active-route-story">
+                  İstanbul Havalimanı VIP peronundan çıkış yapıp Osmangazi geçişiyle Ege kıyılarına uzanan üç günlük akıcı grand tourer rotası.
+                </p>
+              </div>
+            </div>
+
+            <div class="atlas-selector">
+              <div class="atlas-selector__list" role="tablist" aria-label="Önerilen Türkiye Rotaları">
+                <button
+                  type="button"
+                  class="route-option is-active"
+                  id="route-btn-alacati"
+                  data-route="alacati"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="route-option__top">
+                    <strong>İstanbul → Alaçatı</strong>
+                    <em>3 Gün · 465 km</em>
+                  </span>
+                  <small>Önerilen: Audi A6 Avant Quattro · Sahil &amp; Uzun Yol</small>
+                </button>
+
+                <button
+                  type="button"
+                  class="route-option"
+                  id="route-btn-bodrum"
+                  data-route="bodrum"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="route-option__top">
+                    <strong>İzmir ADB → Bodrum Yarımada</strong>
+                    <em>4 Gün · 238 km</em>
+                  </span>
+                  <small>Önerilen: Jaguar XKR-S GT Coupe · Prestij Sürüşü</small>
+                </button>
+
+                <button
+                  type="button"
+                  class="route-option"
+                  id="route-btn-kas"
+                  data-route="kas"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="route-option__top">
+                    <strong>Antalya AYT → Kaş D400</strong>
+                    <em>5 Gün · 188 km</em>
+                  </span>
+                  <small>Önerilen: Toyota RAV4 Hybrid AWD · Panoramik Virajlar</small>
+                </button>
+
+                <button
+                  type="button"
+                  class="route-option"
+                  id="route-btn-sapanca"
+                  data-route="sapanca"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="route-option__top">
+                    <strong>İstanbul → Sapanca &amp; Kırkpınar</strong>
+                    <em>2 Gün · 162 km</em>
+                  </span>
+                  <small>Önerilen: Dodge Durango GT 7-Kişilik · Aile &amp; Hafta Sonu</small>
+                </button>
+              </div>
+
+              <div class="atlas-selector__footer">
+                <div>
+                  <span class="mono-label">Eşleşen Araç</span>
+                  <strong id="active-route-vehicle">Audi A6 Avant Quattro</strong>
+                </div>
+                <button type="button" class="btn btn--volt btn--sm" id="book-active-route-btn">
+                  Rotayı planla
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scroll-section fleet-section" id="fleet" data-stage="showcase">
+        <div class="container">
+          <div class="fleet-header">
+            <div>
+              <p class="section-meta">Araç kiralama</p>
+              <h2>Filomuz</h2>
+            </div>
+
+            <div class="fleet-filters" role="tablist" aria-label="Araç Kategorisi Filtrele">
+              <button
+                type="button"
+                class="filter-chip is-active"
+                data-filter="all"
+                id="filter-all"
+                role="tab"
+                aria-selected="true"
+              >
+                Tümü
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="executive"
+                id="filter-executive"
+                role="tab"
+                aria-selected="false"
+              >
+                Executive &amp; GT
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="suv"
+                id="filter-suv"
+                role="tab"
+                aria-selected="false"
+              >
+                SUV &amp; 4×4
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="vip"
+                id="filter-vip"
+                role="tab"
+                aria-selected="false"
+              >
+                VIP 7-Kişilik
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter="compact"
+                id="filter-compact"
+                role="tab"
+                aria-selected="false"
+              >
+                Compact &amp; Şehir
+              </button>
+            </div>
+          </div>
+
+          <div id="fleet-search-summary" hidden></div>
+          <div class="fleet-grid" id="fleet-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="terms-section" id="terms">
+        <div class="container">
+          <div class="terms-header">
+            <p class="section-meta">Kiralama koşulları</p>
+            <h2>Yola çıkmadan önce</h2>
+          </div>
+
+          <div class="terms-grid">
+            <article class="glass-card term-card">
+              <h3>Ehliyet &amp; Yaş Kriterleri</h3>
+              <p>
+                Compact ve SUV grubu araçlarımızda en az 22 yaş ve 2 yıllık geçerli sürücü belgesi gereklidir. Executive, VIP 7-Kişilik ve Grand Tourer grubunda ise 25 yaş ve 3 yıllık deneyim aranmaktadır.
+              </p>
+            </article>
+
+            <article class="glass-card term-card">
+              <h3>Full Rent-A-Car Kasko</h3>
+              <p>
+                Tüm filomuz ticari kiralama kaskosu kapsamındadır. Cam, far, lastik (LCF) ve mini hasar güvencesi paketleri rezervasyon sırasında tek tıkla poliçenize eklenebilir.
+              </p>
+            </article>
+
+            <article class="glass-card term-card">
+              <h3>Havalimanı Karşılama &amp; Teslim</h3>
+              <p>
+                İstanbul (IST / SAW), İzmir (ADB), Bodrum (BJV) ve Antalya (AYT) terminallerinde 7/24 isme özel karşılama yapılır. Ofise transfer beklemeden terminal otoparkında teslim alırsınız.
+              </p>
+            </article>
+
+            <article class="glass-card term-card">
+              <h3>Esnek İptal &amp; Kilometre</h3>
+              <p>
+                Alış saatine 24 saat kalaya kadar ücretsiz tarih değişikliği veya kesintisiz iptal hakkı sunulur. Günlük 350 km, haftalık kiralamalarda 2.000 km serbest sürüş dahildir.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="brand-lockup">
+            <span class="brand-lockup__crest" aria-hidden="true">
+              <svg
+                class="brand-lockup__svg"
+                viewBox="0 0 116 26"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 20.5C14 18.2 26 14.2 41 8.4C53.5 3.6 68.5 3.4 81.5 9.8C91.5 14.7 102.5 16.4 112 19.6"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 14.2C47 8.4 63 8.2 76 14.2M16 21.5C20.5 17.5 27.5 17.5 32 21.5M83 21.5C87.5 17.5 94.5 17.5 99 21.5"
+                  stroke="#d8ee5e"
+                  stroke-width="1.45"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-lockup__text">
+              <strong>PROTO</strong>
+              <small>RENT A CAR</small>
+            </span>
+          </div>
+          <p>
+            2008’den bu yana seçkin filo yönetimi, kurumsal uzun dönem mobilite ve 7/24 havalimanı VIP araç teslimatı.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <h4>Teslim Noktaları</h4>
+          <ul>
+            <li>İstanbul Havalimanı (IST) VIP Peron</li>
+            <li>Sabiha Gökçen Havalimanı (SAW)</li>
+            <li>İzmir Adnan Menderes (ADB)</li>
+            <li>Milas–Bodrum (BJV) &amp; Antalya (AYT)</li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4>Hızlı Erişim</h4>
+          <ul>
+            <li><a href="#routes">Türkiye Yol Atlası</a></li>
+            <li><a href="#fleet">Filo &amp; Fiyatlandırma</a></li>
+            <li><a href="#terms">Kiralama Koşulları</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4>7/24 Concierge Hattı</h4>
+          <p class="footer-phone">+90 (212) 909 48 00</p>
+          <p class="footer-mono">concierge@protorentacar.com</p>
+        </div>
+      </div>
+
+      <div class="container site-footer__attribution">
+        <span>© 2026 Proto Rent A Car Türkiye.</span>
+        <span>
+          3D Sahne:
+          <a
+            href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b"
+            target="_blank"
+            rel="noopener noreferrer"
+          >BMW M4 Competition M Package</a>
+          by
+          <a
+            href="https://sketchfab.com/TheRealSRT"
+            target="_blank"
+            rel="noopener noreferrer"
+          >𝙎𝙍𝙏 𝙋𝙚𝙧𝙛𝙤𝙢𝙖𝙣𝙘𝙚™</a>
+          (<a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >CC BY 4.0</a>) · Işıklandırma:
+          <a
+            href="https://polyhaven.com/a/studio_small_02"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Poly Haven Studio Small 02</a> (CC0) ·
+          <a href="assets/models/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">Lisans Detayı</a>
+        </span>
+      </div>
+    </footer>
+
+    <!-- ==================================================================
+         VEHICLE SPEC INSPECTION DRAWER
+         ================================================================== -->
+    <div class="overlay-backdrop" id="spec-drawer-backdrop" hidden></div>
+    <aside
+      class="side-drawer glass-surface"
+      id="spec-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spec-drawer-title"
+      hidden
+    >
+      <div class="side-drawer__header">
+        <div>
+          <span class="mono-label" id="spec-drawer-category">EXECUTIVE &amp; GT</span>
+          <h2 id="spec-drawer-title">Audi A6 Avant Quattro</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-spec-drawer-btn" aria-label="Detay panelini kapat">
+          ✕
+        </button>
+      </div>
+
+      <div class="side-drawer__body">
+        <div class="spec-drawer__media">
+          <img id="spec-drawer-image" src="assets/car-audi.webp" alt="Araç görseli" loading="lazy" decoding="async" />
+          <span class="spec-drawer__rate" id="spec-drawer-rate">₺3.450 / gün</span>
+        </div>
+
+        <p class="spec-drawer__summary" id="spec-drawer-summary"></p>
+
+        <div class="spec-drawer__grid" id="spec-drawer-metrics"></div>
+
+        <div class="spec-drawer__equipment">
+          <h3>Standart Teslimat &amp; Donanım</h3>
+          <ul id="spec-drawer-features"></ul>
+        </div>
+      </div>
+
+      <div class="side-drawer__footer">
+        <button type="button" class="btn btn--glass" id="spec-sync-3d-btn">
+          Rengi 3D gör
+        </button>
+        <button type="button" class="btn btn--volt" id="spec-book-now-btn">
+          Ücreti hesapla
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================================================================
+         INTERACTIVE RENTAL INQUIRY / BOOKING MODAL
+         ================================================================== -->
+    <div class="overlay-backdrop" id="booking-modal-backdrop" hidden></div>
+    <div
+      class="booking-modal glass-surface"
+      id="booking-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-modal-title"
+      hidden
+    >
+      <div class="booking-modal__header">
+        <div>
+          <span class="mono-label">Fiyat hesaplama</span>
+          <h2 id="booking-modal-title">Kiralama planı</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-booking-modal-btn" aria-label="Rezervasyon penceresini kapat">
+          ✕
+        </button>
+      </div>
+
+      <form class="booking-modal__form" id="booking-modal-form">
+        <div class="booking-modal__grid">
+          <div class="form-field">
+            <label for="bm-vehicle">Seçilen Araç</label>
+            <select id="bm-vehicle" name="vehicleId" required></select>
+          </div>
+
+          <div class="form-field">
+            <label for="bm-flight">Uçuş Kodu (Opsiyonel VIP Karşılama)</label>
+            <input type="text" id="bm-flight" maxlength="16" name="flightCode" placeholder="Örn: TK 2312" />
+          </div>
+
+          <div class="form-field">
+            <label for="bm-pickup">Alış Noktası</label>
+            <select id="bm-pickup" name="pickup" required>
+              <option value="İstanbul Havalimanı (IST)">İstanbul Havalimanı (IST)</option>
+              <option value="Sabiha Gökçen Havalimanı (SAW)">Sabiha Gökçen (SAW)</option>
+              <option value="İzmir Adnan Menderes (ADB)">İzmir Adnan Menderes (ADB)</option>
+              <option value="Milas–Bodrum Havalimanı (BJV)">Milas–Bodrum (BJV)</option>
+              <option value="Antalya Havalimanı (AYT)">Antalya Havalimanı (AYT)</option>
+              <option value="İstanbul Levent Atelier Lounge">İstanbul Levent Lounge</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="bm-dropoff">Teslim Noktası</label>
+            <select id="bm-dropoff" name="dropoff" required>
+              <option value="İstanbul Havalimanı (IST)">İstanbul Havalimanı (IST)</option>
+              <option value="İzmir Adnan Menderes (ADB)">İzmir Adnan Menderes (ADB)</option>
+              <option value="Milas–Bodrum Havalimanı (BJV)">Milas–Bodrum (BJV)</option>
+              <option value="Antalya Havalimanı (AYT)">Antalya Havalimanı (AYT)</option>
+              <option value="Sabiha Gökçen Havalimanı (SAW)">Sabiha Gökçen (SAW)</option>
+              <option value="İstanbul Levent Atelier Lounge">İstanbul Levent Lounge</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="bm-pickup-date">Alış Tarihi</label>
+            <input type="date" id="bm-pickup-date" name="pickupDate" required />
+          </div>
+
+          <div class="form-field">
+            <label for="bm-return-date">Dönüş Tarihi</label>
+            <input type="date" id="bm-return-date" name="returnDate" required />
+          </div>
+
+        </div>
+
+        <fieldset class="addons-fieldset">
+          <legend>Güvence &amp; Concierge Ekstraları</legend>
+          <label class="addon-check">
+            <input type="checkbox" id="addon-kasko" name="addonKasko" value="380" />
+            <span>
+              <strong>Sıfır Muafiyetli LCF + Tam Kasko Paketi</strong>
+              <small>Cam, far, lastik ve mini hasar muafiyeti (+₺380/gün)</small>
+            </span>
+          </label>
+          <label class="addon-check">
+            <input type="checkbox" id="addon-driver" name="addonDriver" value="180" />
+            <span>
+              <strong>Ek Sürücü &amp; Sınırsız Otoyol HGS Geçiş</strong>
+              <small>İkinci sürücü kaydı ve otomatik HGS aktivasyonu (+₺180/gün)</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="booking-summary" id="booking-summary">
+          <div class="booking-summary__breakdown" aria-live="polite">
+            <span id="bm-duration-label">3 Günlük Kiralama</span>
+            <strong id="bm-total-price">₺11.490</strong>
+            <small>KDV ve Full Rent-A-Car Kasko dahildir · Ön provizyon teslimatta alınır</small>
+          </div>
+          <button type="submit" class="btn btn--volt" id="bm-confirm-submit">
+            Özeti göster
+          </button>
+        </div>
+      </form>
+
+      <div class="booking-confirmation" id="booking-confirmation" hidden>
+        <h3 id="confirm-heading" tabindex="-1">Kiralama özeti</h3>
+        <p id="confirm-details"></p>
+        <p>Bu bir fiyat planıdır. Henüz rezervasyon yapılmadı.</p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn--volt" id="confirm-download-btn">Özeti indir</button>
+          <button type="button" class="btn btn--glass" id="confirm-edit-btn">Düzenle</button>
+          <button type="button" class="btn btn--glass" id="confirm-done-btn">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

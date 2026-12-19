@@ -1,0 +1,28 @@
+html.design [data-edit],html.design .fleet-card:not(.fleet-card--studio),html.design [data-block]{
+  outline:1px dashed #d8ee5e57;outline-offset:4px;border-radius:5px;cursor:text
+}
+html.design [data-edit]:hover,html.design .fleet-card:not(.fleet-card--studio):hover,html.design [data-block]:hover,html.design [contenteditable]{
+  outline:2px solid #d8ee5e;outline-offset:4px;background-color:#d8ee5e13
+}
+html.design .fleet-card:not(.fleet-card--studio),html.design [data-block]{cursor:pointer}
+html.design .fleet-card:not(.fleet-card--studio) .fleet-card__media::after,html.design [data-block]::before{
+  content:"Düzenle";position:absolute;right:14px;top:14px;background:#d8ee5e;color:#101317;padding:6px 12px;border-radius:18px;font-size:12px;font-weight:700
+}
+html.design .custom-block{position:relative;padding-top:58px}
+html.design .atlas-visual__overlay{pointer-events:none}
+html.design .atlas-visual__overlay [data-edit]{pointer-events:auto}
+html.design .atlas-visual img{cursor:pointer}
+html.design .route-option{padding-right:22px}
+html.design [data-edit]:empty::before{content:"Metin yazın";opacity:.6}
+.editor-insert,.editor-new-car,.editor-image{display:none}
+html.design .editor-insert{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;padding:5px 16px;background:#0e1217;z-index:4}
+.editor-insert::before,.editor-insert::after{content:"";flex:1;height:1px;background:#d8ee5e3d}
+html.design :is(.editor-insert button,.editor-new-car,.editor-image){display:inline-flex;align-items:center;border:1px solid #d8ee5e85;background:#20291b;color:#e0f776;font-size:13px;font-weight:700;gap:6px;border-radius:22px;padding:9px 18px}
+html.design .editor-image{position:absolute;right:16px;top:16px;z-index:2}
+html.design .editor-new-car{margin:0 0 24px}
+html.design .editor-insert button:hover,html.design .editor-new-car:hover,html.design .editor-image:hover{background:#d8ee5e;color:#13180b}
+html.design [data-edit]{overflow-wrap:anywhere}
+html.design .custom-content{padding-block:0}
+html.design .atlas-visual{min-height:390px}
+html.design .atlas-badge{margin-top:46px}
+html.design .site-footer__col [data-edit]{line-height:1.8}

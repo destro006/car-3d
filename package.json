@@ -1,0 +1,21 @@
+{
+  "name": "proto-rent-a-car-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node server.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "es-module-lexer": "2.3.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PROTO • Site yönetimi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8ee5e'/%3E%3Cpath fill='%23111619' d='M9 7H19A6 6 0 0 1 19 20H14V26H9ZM14 11V16H18A2.5 2.5 0 0 0 18 11Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/admin/vehicles.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <main id="login">
+    <div class="login-wrap">
+      <form id="login-form" class="panel">
+        <div class="wordmark">PROTO <span>RENT A CAR</span></div>
+        <h1>Site yönetimi</h1>
+        <p>Metinleri, araçları ve fiyatları sitenin üzerinde düzenleyin.</p>
+        <input name="username" autocomplete="username" type="hidden" value="admin">
+        <label>Yönetici parolası
+          <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+        </label>
+        <div id="login-error" class="error" role="alert"></div>
+        <button class="action" type="submit">Giriş yap <span aria-hidden="true">→</span></button>
+        <a href="/">Siteye dön</a>
+      </form>
+      <img src="/assets/bmw-m4.webp" alt="">
+    </div>
+  </main>
+
+  <main id="editor" hidden>
+    <header class="bar">
+      <div class="wordmark">PROTO</div>
+      <select id="jump" aria-label="Bölüme git"><option value="">Bölüm</option></select>
+      <button id="add" class="accent"><b aria-hidden="true">+</b> Ekle</button>
+      <button id="add-car"><b aria-hidden="true">+</b> Araç</button>
+      <div class="group">
+        <button id="undo" title="Geri al" aria-label="Geri al">↶</button>
+        <button id="redo" title="Yinele" aria-label="Yinele">↷</button>
+      </div>
+      <div class="gap"></div>
+      <button id="device" aria-pressed="false" title="Telefon görünümü">Mobil</button>
+      <button id="preview-toggle" aria-pressed="false">Önizle</button>
+      <button id="publish" class="action" disabled>Yayımla</button>
+      <button id="logout">Çıkış</button>
+    </header>
+    <div class="notice">
+      <span id="hint">Düzenlemek için metne veya araç kartına tıklayın. Yeni içerik için + işaretini kullanın.</span>
+      <span id="state" role="status"></span>
+    </div>
+    <div class="view"><iframe id="preview" title="Site önizlemesi"></iframe></div>
+  </main>
+
+  <dialog id="block-dialog" class="panel" aria-labelledby="block-heading">
+    <form id="block-form">
+      <div class="row"><h2 id="block-heading">İçerik ekle</h2><button type="button" class="dismiss" aria-label="Kapat">×</button></div>
+      <label>Bu bölümün altına ekle<select id="block-section"></select></label>
+      <label>Başlık<input id="block-title" maxlength="250"></label>
+      <label>Metin<textarea id="block-body" rows="4" maxlength="4000"></textarea></label>
+      <label>Görsel<input type="file" id="block-file" accept="image/jpeg,image/png,image/webp"></label>
+      <div id="image-row" class="row" hidden><img alt="Görsel önizlemesi" id="block-image"><button id="clear-image" type="button">Görseli kaldır</button></div>
+      <div class="error" id="block-error" role="alert"></div>
+      <div class="row">
+        <button type="button" id="delete-block" class="danger">İçeriği sil</button>
+        <button type="button" class="dismiss">Vazgeç</button>
+        <button type="submit" class="action">Taslağa kaydet</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="image-dialog" class="panel" aria-labelledby="image-heading">
+    <form id="image-form">
+      <div class="row"><h2 id="image-heading">Rota fotoğrafı</h2><button type="button" class="dismiss" aria-label="Kapat">×</button></div>
+      <label>JPG, PNG veya WebP seçin<input type="file" id="image-file" accept="image/jpeg,image/png,image/webp" required></label>
+      <div class="error" id="image-error" role="alert"></div>
+      <div class="row">
+        <button type="button" id="reset-image">İlk görsele dön</button>
+        <button type="submit" class="action">Görseli değiştir</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
