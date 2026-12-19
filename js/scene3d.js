@@ -1,5 +1,7 @@
 // BMW M4 showroom, shared by the public site and visual editor.
 import { createStudioSign } from "./studioSign.js";
+import { lightStudioSign } from "./signLighting.js";
+import { createSignOrbit } from "./signOrbit.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
@@ -334,12 +336,13 @@ export class ProtoStudioScene {
 
     this._initRendererAndScene();
     this._initShowroomLighting();
-    this.sign = createStudioSign(this._track);
-    this.scene.add(this.sign);
     this._measureFrame();
     this.camera.fov = this._heroFov;
     this._initPlatform();
     this._initPostProcessing();
+    this.sign = createStudioSign(this._track, { linearTarget: this.useComposer });
+    this.scene.add(this.sign);
+    this.signOrbit = createSignOrbit(canvas, this.sign);
     this._bindEvents();
     this._sizeObserver = new ResizeObserver(() => {
       this._measureFrame();
@@ -621,11 +624,15 @@ export class ProtoStudioScene {
 
       // Generate prefiltered PMREM environment map from studio_small_02_1k.hdr
       const pmrem = new THREE.PMREMGenerator(this.renderer);
-      pmrem.compileEquirectangularShader();
-      this._envRT = pmrem.fromEquirectangular(hdrTexture);
-      this.scene.environment = this._envRT.texture;
-      hdrTexture.dispose();
-      pmrem.dispose();
+      try {
+        pmrem.compileEquirectangularShader();
+        this._envRT = pmrem.fromEquirectangular(hdrTexture);
+        this.scene.environment = this._envRT.texture;
+        lightStudioSign(this.sign, pmrem, this._track);
+      } finally {
+        hdrTexture.dispose();
+        pmrem.dispose();
+      }
 
       this._emitProgress(96, "Otomotiv Clearcoat & Karbon Fiber Gölgelendiriciler Derleniyor...");
       this._setupBmwM4Model(gltf.scene);
@@ -1062,6 +1069,7 @@ export class ProtoStudioScene {
     if (next === this.stageVisible) return;
     this.stageVisible = next;
     if (!next) {
+      this.signOrbit.hide();
       clearTimeout(this._softwareScrollTimer);
       if (this._isAnimating) {
         cancelAnimationFrame(this._rafId);
@@ -1453,6 +1461,7 @@ export class ProtoStudioScene {
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+    this.signOrbit.update(this.camera, w, h);
 
     if (this.isSoftwareGPU || this.reducedMotion) {
       return false;
@@ -1666,6 +1675,7 @@ export class ProtoStudioScene {
     this._sizeObserver?.disconnect();
     if (this.disposed) return;
     this.disposed = true;
+    this.signOrbit.dispose();
     clearTimeout(this._softwareScrollTimer);
     cancelAnimationFrame(this._rafId);
     this._isAnimating = false;

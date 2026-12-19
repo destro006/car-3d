@@ -4,6 +4,8 @@
 
 Uygulama, BMW M4 modelini ve PROTO tabelasını Three.js ile çizer. Model yüklenene kadar aynı sahnenin WebP çıktısını gösterir. WebGL yoksa filo ve fiyat planı kullanılabilir. BMW bir vitrin modelidir. Kiralanabilir araçlar ve günlük ücretler filodan gelir.
 
+Tabelanın krom yüzeyleri kendi stüdyo ışıklarını yansıtır. Üstteki otomobil çizgisi dört LED tüpünden oluşur. PROTO çevresindeki ışık izi, kamerayla hizalanan bir SVG üzerinde 9,2 saniyede bir tur atar. Böylece araç dururken tüm 3D sahne tekrar çizilmez. Hareketi azaltma ayarı açıkken iz sabit kalır.
+
 ## Siteyi düzenleme
 
 1. `/admin` sayfasında yönetici parolanızla oturum açın.

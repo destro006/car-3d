@@ -84,13 +84,38 @@ test("showroom loads the real Three.js scene and creates a solid, disposable PRO
   const { ProtoStudioScene } = await import("../dist/js/scene3d.js");
   assert.equal(typeof ProtoStudioScene, "function");
   const { createStudioSign } = await import("../dist/js/studioSign.js");
-  const { Vector3 } = await import("three");
+  const { lightStudioSign } = await import("../dist/js/signLighting.js");
+  const { Vector3, WebGLCubeRenderTarget } = await import("three");
   const tracked = new Set();
   t.after(() => { for (const resource of tracked) resource.dispose(); });
-  const sign = createStudioSign(resource => {
+  const track = resource => {
     tracked.add(resource);
     return resource;
-  });
+  };
+  const sign = createStudioSign(track);
+  const map = new WebGLCubeRenderTarget(16);
+  const temporary = new Set();
+  const collect = resource => {
+    temporary.add(resource);
+    resource.addEventListener("dispose", () => temporary.delete(resource));
+  };
+  const pmrem = {
+    fromScene(room) {
+      assert.ok(room.isScene);
+      assert.notEqual(room, sign.parent);
+      room.traverse(panel => {
+        if (!panel.isMesh) return;
+        collect(panel.geometry);
+        collect(panel.material);
+        assert.equal(panel.material.toneMapped, false);
+      });
+      assert.ok(temporary.size > 1);
+      return map;
+    }
+  };
+  lightStudioSign(sign, pmrem, track);
+  assert.equal(temporary.size, 0);
+  assert.ok(tracked.has(map));
   let letters = 0;
   let curves = 0;
   sign.traverse(mesh => {
@@ -102,11 +127,25 @@ test("showroom loads the real Three.js scene and creates a solid, disposable PRO
     geometry.computeBoundingBox();
     const size = geometry.boundingBox.getSize(new Vector3());
     assert.ok(size.x > 0 && size.y > 0 && size.z > 0);
-    if (geometry.type === "ExtrudeGeometry") letters++;
-    if (geometry.type === "TubeGeometry") curves++;
+    if (geometry.type === "ExtrudeGeometry") {
+      letters++;
+      assert.equal(material.length, 2);
+      for (const metal of material) {
+        assert.equal(metal.envMap, map.texture);
+        assert.equal(metal.metalness, 1);
+        assert.ok(metal.roughness > 0 && metal.roughness < 0.3);
+      }
+      assert.ok(geometry.getAttribute("normal").array.every(Number.isFinite));
+    }
+    if (geometry.type === "TubeGeometry") {
+      curves++;
+      assert.ok(material.isMeshBasicMaterial && material.vertexColors);
+      assert.ok(geometry.getAttribute("color").array.some(value => value > 1));
+      assert.equal(material.envMap, null);
+    }
   });
   assert.equal(letters, 5);
-  assert.ok(curves > 0);
+  assert.equal(curves, 4);
 });
 
 test("BMW derivatives match their published checksums and the HDRI is readable", () => {
