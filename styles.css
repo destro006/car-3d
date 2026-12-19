@@ -431,7 +431,7 @@ h1 span {display:block;overflow-wrap:anywhere}
 .hero-cta-row,.summary-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-cta-row .btn {font-size:15px;padding:14px 23px}
 .hero-cta-row .icon {width:20px;height:20px}
-.studio-window {display:grid;grid-template-rows:1fr auto;min-width:0;padding:clamp(10px,2vh,32px) 0 0}
+.studio-window {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-width:0;padding:clamp(10px,2vh,32px) 0 0}
 #studio-frame {min-height:350px;pointer-events:none}
 .quick-book-bar {display:grid;align-items:center;grid-template-columns:1.28fr 1.28fr 1fr 1fr .96fr auto;gap:0;border-radius:22px;padding:23px clamp(18px,1.7vw,38px);background:linear-gradient(115deg,#1d232bef,#10141aec);border:1px solid #ffffff24;box-shadow:0 16px 54px #0005,inset 0 1px #ffffff08}
 .quick-book-field {min-width:0;position:relative;padding-inline:clamp(10px,1.35vw,32px);border-left:1px solid #ffffff25}
@@ -1295,6 +1295,9 @@ select option {background:#151a20;color:var(--ink-primary)}
   #header-book-btn {font-size:12px;padding:9px 13px}
   #header-book-btn .icon {display:none}
   .hero-section {gap:25px;padding-bottom:36px}
+  .hero-section::before {content:"";position:absolute;inset:calc(var(--scene-bottom, 338px) - 14px) 0 0;pointer-events:none;background:linear-gradient(transparent,#090c10 58px)}
+  .hero-layout,.quick-book-wrap {position:relative}
+  .studio-stage:not(.is-orbit-active) {transform:translateY(var(--rise,0px))}
   .hero-layout {grid-template-columns:minmax(0,1fr);flex:none}
   .editorial-panel--hero {padding:18px 0 0;text-align:center;justify-self:center;width:100%}
   .studio-hud::before {display:none}
@@ -1303,7 +1306,7 @@ select option {background:#151a20;color:var(--ink-primary)}
   .studio-stage {background:radial-gradient(ellipse 82% 33% at 50% 22%,#3e4d5b,#1c232c 53%,#090c10 99%)}
   .studio-vignette {background:linear-gradient(0deg,#090c10 0%,#090c10 var(--fade-stop,54%),transparent calc(var(--fade-stop,54%) + 12%))}
   .studio-hud:has(.studio-tools[hidden]):has(.studio-hud__load-pill[hidden]) .model-name {display:block}
-  .studio-hud {min-height:50px;padding:4px 0}
+  .studio-hud {min-height:50px;padding:4px 0;min-width:0}
   .studio-tools {gap:9px}
   .studio-hud__swatches {padding-right:8px;gap:1px}
   .paint-swatch {width:28px}
@@ -1322,7 +1325,7 @@ select option {background:#151a20;color:var(--ink-primary)}
   .quick-book-field select,.quick-book-field input {font-size:13px;border-bottom:1px solid #ffffff24;height:34px;border-radius:0}
   .quick-book-submit {align-self:end;height:48px;padding-inline:9px;gap:6px;font-size:13px;border-radius:12px}
   .quick-book-submit .icon {width:17px}
-  .stage-section {padding-block:clamp(180px,52vw,360px) 56px;justify-content:flex-end}
+  .stage-section {padding-block:clamp(248px,61vw,360px) 56px;justify-content:flex-end}
   .route-option__top em {white-space:nowrap}
   .route-option__top strong {overflow-wrap:anywhere}
   .stage-card {width:100%;padding:24px}
@@ -1350,6 +1353,15 @@ select option {background:#151a20;color:var(--ink-primary)}
   .hero-cta-row .btn {padding-inline:14px;font-size:13px}
   .brand-lockup__crest {width:40px}
   #header-book-btn {font-size:11px;padding-inline:10px}
+}
+@media(max-width:356px) {
+  .studio-tools {gap:4px}
+  .studio-tools #toggle-headlights-btn {width:36px}
+  .studio-hud__swatches {padding-right:4px;gap:0}
+  .paint-swatch {width:25px}
+  .studio-tools #toggle-orbit-btn {font-size:11px;padding:0 6px}
+  .quick-book-submit {font-size:12px;padding-inline:5px}
+  .site-header .brand-lockup__crest {display:none}
 }
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior:auto}

@@ -33,10 +33,7 @@ let orbitEntryScrollY = 0;
 
 function hideHudLoadPill() {
   if (!hudLoadPill || hudLoadPill.hidden) return;
-  hudLoadPill.style.opacity = "0";
-  setTimeout(() => {
-    hudLoadPill.hidden = true;
-  }, 280);
+  hudLoadPill.hidden = true;
 }
 
 const toolsPanel = studioHud.querySelector(".studio-tools");
@@ -64,10 +61,10 @@ async function startStudio() {
       },
       onLoadComplete() {
         studioStage.classList.add("is-ready");
+        hideHudLoadPill();
         toolsPanel.hidden = false;
         const card = document.getElementById("fleet-studio-btn");
         if (card) card.textContent = "360° incele";
-        hideHudLoadPill();
       },
       onLoadError: staticStage
     });
@@ -119,6 +116,10 @@ function updateScrollState() {
   const stops = [0, 0.34, 0.68, 1];
   const y = Math.max(0, window.scrollY);
   const edges = sceneAnchors.map(el => el.getBoundingClientRect().top + window.scrollY);
+  if (window.innerWidth <= 820) {
+    const rise = Math.min(y, Math.max(0, edges[1] - y) * 0.75);
+    studioStage.style.setProperty("--rise", -rise + "px");
+  }
   const index = Math.min(2, Math.max(0, edges.findLastIndex(edge => edge <= y)));
   const ratio = (y - edges[index]) / Math.max(1, edges[index + 1] - edges[index]);
   studio?.setScrollProgress(stops[index] + (stops[index + 1] - stops[index]) * ratio);
@@ -131,6 +132,7 @@ function measurePoster() {
   const box = heroFrame.getBoundingClientRect();
   const x = box.left + box.width * 0.5;
   const y = box.top + window.scrollY + box.height * 0.5;
+  sceneAnchors[0].style.setProperty("--scene-bottom", box.bottom + window.scrollY + "px");
   studioStage.style.setProperty("--cx", x + "px");
   studioStage.style.setProperty("--cy", y + "px");
   studioStage.style.setProperty("--poster", Math.min(box.width * 1.12, box.height * 1.75) + "px");

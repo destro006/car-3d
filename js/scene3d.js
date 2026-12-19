@@ -347,8 +347,9 @@ export class ProtoStudioScene {
     });
     if (this.heroFrame) this._sizeObserver.observe(this.heroFrame);
 
-    // Render procedural ShowroomPlatform immediately at t = 0s without GPU pipeline stalls
-    this._renderSingleFrame(performance.now());
+    // The poster covers the stage until both the car and lighting are ready.
+    this.camera.lookAt(this._lookCurrent);
+    this.camera.updateProjectionMatrix();
 
     // Non-blocking background preload of studio_small_02_1k HDRI + BMW M4 Competition GLB
     this._loadEssentialAssets();
@@ -1149,7 +1150,7 @@ export class ProtoStudioScene {
   }
 
   _wake(frames = 2) {
-    if (this.disposed || !this.stageVisible) return;
+    if (this.disposed || !this.stageVisible || !this.isReady) return;
     this._pendingFrames = Math.max(this._pendingFrames || 0, frames);
     if (!this._isAnimating) {
       this._isAnimating = true;
@@ -1372,7 +1373,9 @@ export class ProtoStudioScene {
     const heroMix = (1 - this._orbitMix) * (1 - smoothstep01(this.smoothScroll / 0.34));
     const w = window.innerWidth;
     const h = Math.max(window.innerHeight, 1);
-    this.camera.setViewOffset(w, h, this._offsetX * heroMix, this._offsetY * heroMix, w, h);
+    const detailMix = (1 - this._orbitMix) * (1 - smoothstep01(Math.abs(this.smoothScroll - 0.34) / 0.29));
+    const detailLift = w <= 820 ? Math.max(0, h / 2 - 118) * detailMix : 0;
+    this.camera.setViewOffset(w, h, this._offsetX * heroMix, this._offsetY * heroMix + detailLift, w, h);
     this.sign.visible = heroMix > 0.54;
     this.sign.position.y = 1.14 + (1 - heroMix) * 4.5;
     const orbitFov = Math.max(35, THREE.MathUtils.radToDeg(2 * Math.atan(0.39 * h / w)));
